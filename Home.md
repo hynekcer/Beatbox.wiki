@@ -18,8 +18,8 @@ The post method has a minimum additional information if there is a problem with 
 
 How could additional headers be implemented? (e.g. `AllowFieldTruncationHeader` that allows to truncate long data without warning.) This should be possible to be changed only under control of code that needs it, but never kept globally by mistake, e.g. if a code raises exception before return to the original state back. Some headers are also supported only some some types of call. It is useful if a modified status can be temporarily created, but the connection status should be shared mutually between the normal context and a nested context.
 
-   svc.using(additional_headers=...).update(...)  # with that headers
-   svc.query(...)   # without headers
+    svc.using(additional_headers=...).update(...)  # with that headers
+    svc.query(...)   # without headers
 
 Additional headers are used similarly to batchSize or batchSize can be in headers.
 
