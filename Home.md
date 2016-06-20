@@ -27,12 +27,11 @@ If a connection had broken and was reconnected, the connection info should be up
 
     class Client(object):
         def __init__(self, net_factory=NetSf):
-           # the names can be also soap_factory, net_factory, aut_factory but it is too long
-            self._net = net() if net else None
+            self._net = net_factory() if net_factory else None
             ...
 
         def using(self, headers):
-            copy = Client(None)
+            copy = Client(net_factory=None)
             copy.__dict__ = self.__dict__.copy()
             copy.headers = headers
            
