@@ -34,5 +34,6 @@ If a connection had broken and was reconnected, the connection info should be up
             copy = Client(net_factory=None)
             copy.__dict__ = self.__dict__.copy()
             copy.headers = headers
+            return copy
            
 (Excuse that I modified so many lines in the PR for Python 3. It could be much less. I was driven by pedantic If I compared my code to Beatbox3 on PyPI it was mostly very similar except white space.)
